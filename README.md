@@ -43,6 +43,11 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
 - **Tema claro / oscuro**: botón en el panel lateral para alternar. Por defecto es oscuro y la elección se guarda en `localStorage`.
+- **Skins**: selector en el panel lateral que cambia la apariencia del tablero, la siguiente pieza y la pieza fantasma, sin recargar. Funciona también en pausa y en Game Over. La elección se guarda en `localStorage` (por defecto, Retro).
+  - **Retro**: bloques cuadrados de colores planos.
+  - **Neon**: tablero negro y bloques con brillo.
+  - **Pastel**: colores suaves y bordes redondeados.
+  - **Pixel art**: textura de píxeles sobre cada bloque.
 
 ---
 
@@ -91,7 +96,7 @@ Después abre `http://localhost:8000` en el navegador.
 
 ## Cómo funciona
 
-El juego se compone de tres archivos que cooperan:
+El juego se compone de cuatro archivos que cooperan:
 
 ### 1. `index.html`
 
@@ -118,6 +123,10 @@ Contiene toda la lógica del juego. A grandes rasgos:
 - **Puntuación**: usa la tabla clásica `[0, 100, 300, 500, 800]` multiplicada por el nivel actual; el hard drop suma 2 puntos por celda recorrida y el soft drop 1 punto por fila.
 - **Nivel y velocidad**: el nivel sube cada 10 líneas; la velocidad de caída se calcula como `max(100, 1000 − (level − 1) × 90)` milisegundos.
 - **Ghost piece** (`ghostY`): proyecta la posición final de la pieza actual hacia abajo y la dibuja con `globalAlpha = 0.2`.
+
+### 4. `skins.js`
+
+Define los skins: cada uno tiene su paleta (Retro usa `COLORS` de `game.js`) y su función de dibujo de bloque. `drawBlock` delega en `drawSkinBlock`. Se carga antes que `game.js`.
 
 ### Flujo del juego
 
@@ -160,6 +169,7 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ├── index.html      # Estructura del DOM y canvas
 ├── style.css       # Estilos del juego (dark theme)
 ├── game.js         # Toda la lógica del Tetris (~300 líneas)
+├── skins.js        # Skins visuales (paletas y dibujo de bloques)
 └── README.md
 ```
 
@@ -174,7 +184,7 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `COLORS`       | Paleta del skin Retro (otros: `skins.js`) | 7 colores           |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 

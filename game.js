@@ -160,14 +160,7 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
-  context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
-  context.globalAlpha = 1;
+  drawSkinBlock(context, x * size, y * size, size, colorIndex, alpha ?? 1); // skins.js
 }
 
 function drawGrid() {
@@ -195,6 +188,9 @@ function draw() {
   for (let r = 0; r < ROWS; r++)
     for (let c = 0; c < COLS; c++)
       drawBlock(ctx, c, r, board[r][c], BLOCK);
+
+  // En Game Over la pieza nueva se solapa con el tablero: no dibujarla al redibujar
+  if (gameOver) return;
 
   // ghost
   const gy = ghostY();
@@ -312,10 +308,12 @@ document.addEventListener('keydown', e => {
       if (!collide(current.shape, current.x + 1, current.y)) current.x++;
       break;
     case 'ArrowDown':
+      e.preventDefault();
       softDrop();
       break;
     case 'ArrowUp':
     case 'KeyX':
+      e.preventDefault();
       tryRotate();
       break;
     case 'Space':

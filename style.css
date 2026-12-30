@@ -42,6 +42,12 @@
   --danger: #c62828;
 }
 
+/* El skin Neon usa tablero negro en ambos temas (debe ir después del tema claro) */
+:root[data-skin="neon"] {
+  --board-bg: #000000;
+  --grid: #16161f;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -92,7 +98,7 @@ body {
   width: 160px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
   padding-top: 4px;
 }
 
@@ -218,4 +224,36 @@ kbd {
 
 #theme-btn:hover {
   border-color: var(--accent);
+}
+
+/* ---- Selector de skin ---- */
+.skin-selector {
+  position: relative;
+  z-index: 1; /* sigue disponible con el overlay de pausa / Game Over */
+}
+
+.skin-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.skin-options button {
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.skin-options button:hover {
+  border-color: var(--accent);
+}
+
+.skin-options button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
