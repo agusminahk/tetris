@@ -47,7 +47,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
 
@@ -59,14 +59,29 @@
     </div>
 
     <div id="overlay" class="overlay hidden">
-      <div class="overlay-box">
+      <div class="overlay-box" tabindex="-1">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <button id="resume-btn" class="pause-only" type="button">Reanudar</button>
         <button id="restart-btn">Reiniciar</button>
+        <button id="controls-btn" class="pause-only" type="button" aria-expanded="false" aria-controls="pause-controls">Ver controles</button>
+        <ul id="pause-controls" class="pause-only" hidden>
+          <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+          <li><kbd>↑</kbd><kbd>X</kbd> rotar</li>
+          <li><kbd>↓</kbd> bajar</li>
+          <li><kbd>Space</kbd> caída</li>
+          <li><kbd>P</kbd><kbd>Esc</kbd> pausa / reanudar</li>
+        </ul>
+        <label class="pause-only start-level">
+          Nivel inicial
+          <select id="start-level" autocomplete="off"></select>
+          <small>Se aplica a la próxima partida</small>
+        </label>
       </div>
     </div>
   </div>
 
+  <script src="pause.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

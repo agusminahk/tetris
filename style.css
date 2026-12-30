@@ -205,6 +205,84 @@ kbd {
   background: var(--accent-hover);
 }
 
+/* ---- Menú de pausa ---- */
+.overlay:not(.paused) .pause-only {
+  display: none;
+}
+
+.overlay-box:focus {
+  outline: none;
+}
+
+.overlay.paused button {
+  width: 200px;
+}
+
+#resume-btn,
+#controls-btn,
+.overlay.paused #restart-btn {
+  border-radius: 6px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#resume-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+}
+
+#resume-btn:hover {
+  background: var(--accent-hover);
+}
+
+#controls-btn,
+.overlay.paused #restart-btn {
+  margin-top: 0;
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+}
+
+#controls-btn:hover,
+.overlay.paused #restart-btn:hover {
+  border-color: var(--accent);
+}
+
+#pause-controls {
+  list-style: none;
+  font-size: 12px;
+  line-height: 2;
+  color: var(--muted);
+  text-align: left;
+}
+
+.start-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.start-level select {
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.start-level small {
+  color: var(--muted);
+}
+
 /* ---- Selector de tema ---- */
 #theme-btn {
   background: var(--kbd-bg);
