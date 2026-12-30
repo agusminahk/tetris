@@ -112,6 +112,7 @@ function clearLines() {
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
+  recordLock(cleared, lines);
 }
 
 function ghostY() {
@@ -226,6 +227,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  showGameOverRecords(score);
 }
 
 function togglePause() {
@@ -255,6 +257,7 @@ function loop(ts) {
     }
   }
   draw();
+  if (gameOver) return; // la gravedad puede terminar la partida en este mismo frame
   animId = requestAnimationFrame(loop);
 }
 
@@ -284,6 +287,7 @@ function loadTheme() {
 }
 
 function init() {
+  startRecordsRun();
   board = createBoard();
   score = 0;
   lines = 0;
@@ -335,4 +339,5 @@ themeBtn.addEventListener('click', () => {
 });
 
 applyTheme(loadTheme(), false);
-init();
+gameOver = true; // sin partida hasta pulsar "Jugar"
+showStartScreen();

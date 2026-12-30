@@ -17,7 +17,7 @@ To verify a change, play it in a browser.
 
 ## Architecture
 
-All logic is in `game.js`, a classic script (not a module) that uses global state and calls `init()` on load.
+Game logic is in `game.js`, a classic script (not a module) that uses global state and shows the start screen on load; `init()` runs from the "Jugar" and "Reiniciar" buttons. `records.js` (loaded before it) handles the start screen and the local records in `localStorage`.
 
 - `board` is a `ROWS × COLS` matrix: `0` is empty, `1–7` is a piece type. The same number indexes `PIECES` and `COLORS`, and fills the cells of each shape, so changes to the piece set must keep all three aligned.
 - `current` and `next` are `{ type, shape, x, y }`. All movement and rotation is validated with `collide()` before it is applied.

@@ -187,7 +187,8 @@ kbd {
   color: var(--value);
 }
 
-#restart-btn {
+#restart-btn,
+#start-btn {
   margin-top: 8px;
   background: var(--accent);
   color: var(--accent-text);
@@ -201,8 +202,127 @@ kbd {
   transition: background 0.15s;
 }
 
-#restart-btn:hover {
+#restart-btn:hover,
+#start-btn:hover {
   background: var(--accent-hover);
+}
+
+/* ---- Records ---- */
+.overlay [hidden],
+#record-form[hidden] {
+  display: none;
+}
+
+/* El botón de tema sigue disponible en la pantalla de inicio */
+.wrapper:has(#start-screen:not(.hidden)) #theme-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.records-block,
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 260px;
+}
+
+#record-message {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#record-form {
+  display: flex;
+  gap: 6px;
+}
+
+#record-name {
+  width: 150px;
+  background: var(--board-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.records-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text);
+}
+
+.records-list {
+  list-style: none;
+  width: 100%;
+}
+
+.records-list li {
+  display: flex;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.records-list li.current {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.records-name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+
+.records-score {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.records-empty,
+.records-stats,
+.records-confirm {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.records-reset {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.records-confirm {
+  width: 100%;
+}
+
+.records-btn {
+  background: var(--kbd-bg);
+  color: var(--text);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.records-btn:hover {
+  border-color: var(--accent);
+}
+
+.records-danger {
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 /* ---- Selector de tema ---- */
